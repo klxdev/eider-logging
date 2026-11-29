@@ -27,7 +27,7 @@ In your package's `eider.toml`:
 ```toml
 [deps.logging]
 git = "https://github.com/klxdev/eider-logging.git"
-version = "0.7.0"
+version = "0.8.0"
 ```
 
 ## Not done yet

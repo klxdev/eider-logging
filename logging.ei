@@ -27,8 +27,10 @@
 //!
 //! Context. `Logger.with_context(f)` adds a function that supplies fields for every record the
 //! logger writes (called once per record that is enabled, after the logger's own fields and
-//! before the call's). A tracer uses it to put the current trace and span ids on each record:
-//! `lg.with_context(|| tr.ids_of_current_span())` (eider-http's trace, eider-lang #215).
+//! before the call's). eider-tracing uses it to put the trace and span ids on each record:
+//! `logs.with_context(lg, current)` in its `tracing.logs` asks `current: fn() -> tracing.Context`
+//! at every record (eider-lang #215). For the ids of one span, which never change, the same
+//! module adds plain fields with `with`: `logs.with_span(lg, span)`.
 //! Several contexts run in the order they were added.
 
 import std.io
